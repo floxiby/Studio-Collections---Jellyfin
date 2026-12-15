@@ -1,11 +1,40 @@
-# Studio Collections
+# Studio Collections 1.0.0
 
-Jellyfin plugin by **floxiby**.
+**Maintainer: [floxiby](https://github.com/floxiby)** · GPL-3.0-only · Jellyfin 12.4 / .NET 10
 
-This repository is being prepared for the Studio Collections 1.0.0 source release. The source archive is available in the associated ChatGPT project, but has not yet been committed here.
+[Documentation française](README.fr.md) | [Release history](CHANGELOG.md) | [Security review](SECURITY-REVIEW.md)
 
-Studio Collections groups production studio IDs on the Jellyfin homepage, supports custom media, native navigation, per-user film and series counts, optional random order and hiding inaccessible/empty groups, and ZIP configuration backups.
+Studio Collections adds customizable production-studio groups to the top of the Jellyfin web home screen. Combine multiple studio IDs in one card, choose logos, colors and hover videos, and open the native movie/series list. Optional counts and empty-group filtering use the signed-in user's accessible library. Random ordering never changes the saved group order.
 
-**Target:** Jellyfin 12.4 / .NET 10. **License:** GPL-3.0.
+## Installation and upgrade (Windows)
 
-Do not treat this repository as an installable Jellyfin plugin until the complete sources and a tested compiled release are published.
+Install and enable JavaScript Injector. Install the .NET 10 SDK for building. Extract the source archive, optionally copy your own licensed `presets` directory, then run in PowerShell:
+
+```powershell
+dotnet restore
+dotnet build -c Release
+```
+
+Stop Jellyfin. Back up the previous plugin directory **outside** the plugins directory. Keep the existing XML configuration and `StudioCollectionsMedia` data directory. Copy only `bin/Release/net10.0/Jellyfin.Plugin.StudioCollections.dll`, `meta.json`, `thumb.png` and `icon.png` into a new `StudioCollections_1.0.0.0` directory under the Jellyfin plugins directory (typically `%ProgramData%\Jellyfin\Server\plugins`). Restart Jellyfin and refresh the browser with Ctrl+F5. The plugin registers its loader with JavaScript Injector automatically.
+
+## Configuration
+
+Open Dashboard > Plugins > Studio Collections > Settings. Create groups, select associated studios, choose preset/local/HTTPS media or no media, and set colors. Reorder groups by dragging or using the arrows. Save changes. General settings control the section title, hover videos, counts, random order and empty-group filtering. Counts and filtering use native API requests and a short per-user memory cache. API errors do not hide groups.
+
+## Backup and recovery
+
+The Backup tab exports JSON or a ZIP containing saved configuration and local media. Presets and caches are excluded. To restore, back up current data, import `configuration.json` and save, stop Jellyfin, then copy the archive's `media/` contents into `StudioCollectionsMedia` under Jellyfin's DataPath. Restart and verify. ZIP restoration is manual; do not overwrite existing data without a backup.
+
+## Metadata and distribution
+
+The local thumbnail is `thumb.png` (1280 × 720); `meta.json` references it via `imagePath`. The developer is floxiby. A manually installed plugin can still show an empty native catalog description or unknown repository because Jellyfin fetches catalog details from a repository. The source repository is https://github.com/floxiby/Studio-Collections---Jellyfin. The generated manifest is not installable until a matching compiled release ZIP is publicly available and its MD5 checksum is recorded. Use `Publish-Repository.ps1` to produce the distributable ZIP and manifest after a clean build. See `RELEASING.md`.
+
+## Security and credits
+
+See SECURITY-REVIEW.md for the previous static review and remaining limitations. Local media URLs are publicly readable; do not upload confidential files. Code is GPL-3.0-only; see LICENSE. Inspired by ParticularFlix-JMSFusion (https://github.com/hebolysouza/ParticularFlix-JMSFusion), including the multi-studio navigation shim. Third-party preset media are never bundled by default. To use media from another project, verify the applicable license and trademark rights before distributing them. Do not publish a binary containing those assets without checking rights. The 1.0.0 build and runtime must be validated on the target server. Preset media are not bundled in the public source and are excluded from clean CI builds.
+
+## Code and assets
+
+This repository contains source code under GPL-3.0-only. It does **not** redistribute third-party studio logos or videos. To use presets with a personal build, copy media you are allowed to use to `presets/` before running `dotnet build`. Build without that folder to obtain a preset-free DLL. Upload your own media through the admin interface. The source references the GPL-licensed ParticularFlix-JMSFusion implementation for compatible multi-studio navigation.
+
+> **Repository publication status:** Documentation is published here; source code files and release binaries must be committed separately before GitHub Actions can build this plugin.
