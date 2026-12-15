@@ -71,13 +71,15 @@ jobs:
           existing = json.loads((base / 'manifest.json').read_text(encoding='utf-8-sig')) if (base / 'manifest.json').exists() else []
           if not isinstance(existing, list):
               raise SystemExit('Existing Jellyfin manifest must be an array')
+          previous = next((p for p in existing if p.get('guid') == meta['guid']), None)
+          previous_versions = [v for v in previous.get('versions', []) if v.get('version') != version] if previous else []
           existing = [p for p in existing if p.get('guid') != meta['guid']]
           plugin = dict(
               guid=meta['guid'], name=meta['name'], overview=meta['overview'],
               description=meta['description'], owner=meta['owner'],
               category=meta['category'],
               imageUrl=f'https://raw.githubusercontent.com/{repo}/main/thumb.png',
-              versions=[release]
+              versions=[release, *previous_versions]
           )
           existing.insert(0, plugin)
           (base / 'manifest.json').write_text(json.dumps(existing, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')

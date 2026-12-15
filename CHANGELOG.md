@@ -1,5 +1,10 @@
 # Changelog / Historique des versions
 
+## 1.0.1 (2026-12-15)
+
+- FR : Prise en charge des logos/vidéos prédéfinis externes via presets à côté de la DLL ou dans le DataPath persistant, sans recompilation. Anciens presets embarqués conservés en secours.
+- EN: Optional external preset logos/videos from the plugin DLL folder or persistent DataPath, with embedded-resource fallback.
+
 ## 1.0.0 (2026-12-15)
 
 - Public GitHub source distribution and documentation. / Publication du code source et de la documentation sur GitHub.
