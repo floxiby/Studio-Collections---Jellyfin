@@ -1,0 +1,18 @@
+# .NET build outputs
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+# Local media and configuration
+presets/
+StudioCollectionsMedia/
+*.backup
+*.bak
+# Generated deployment artifacts
+repository/
+*.zip
+# Platform / editor
+.DS_Store
+Thumbs.db

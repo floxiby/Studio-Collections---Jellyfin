@@ -36,5 +36,3 @@ See SECURITY-REVIEW.md for the previous static review and remaining limitations.
 ## Code and assets
 
 This repository contains source code under GPL-3.0-only. It does **not** redistribute third-party studio logos or videos. To use presets with a personal build, copy media you are allowed to use to `presets/` before running `dotnet build`. Build without that folder to obtain a preset-free DLL. Upload your own media through the admin interface. The source references the GPL-licensed ParticularFlix-JMSFusion implementation for compatible multi-studio navigation.
-
-> **Repository publication status:** Documentation is published here; source code files and release binaries must be committed separately before GitHub Actions can build this plugin.

@@ -1,0 +1,38 @@
+# Studio Collections 1.0.0
+
+**Développeur / mainteneur : [floxiby](https://github.com/floxiby)** · GPL-3.0-only · Jellyfin 12.4 / .NET 10
+
+[English documentation](README.md) | [Historique](CHANGELOG.md) | [Revue de sécurité](SECURITY-REVIEW.md)
+
+Studio Collections ajoute des groupes de studios personnalisés en première position sur l'accueil web Jellyfin. Regroupez plusieurs StudioIds dans une carte, personnalisez logos, couleurs et vidéos au survol, puis accédez à la liste native des films et séries. Les compteurs et le masquage des groupes vides tiennent compte des contenus accessibles à l'utilisateur connecté. L'ordre aléatoire ne modifie pas l'ordre enregistré.
+
+## Installation et mise à jour (Windows)
+
+Installer et activer JavaScript Injector, ainsi que le SDK .NET 10 pour compiler. Décompresser les sources, copier éventuellement un dossier `presets` contenant uniquement des médias que vous avez le droit d’utiliser, puis lancer dans PowerShell :
+
+```powershell
+dotnet restore
+dotnet build -c Release
+```
+
+Arrêter Jellyfin. Sauvegarder l'ancien dossier du plugin **hors** du dossier plugins. Conserver le XML de configuration et le dossier de données `StudioCollectionsMedia`. Copier uniquement `bin/Release/net10.0/Jellyfin.Plugin.StudioCollections.dll`, `meta.json`, `thumb.png` et `icon.png` dans un nouveau dossier `StudioCollections_1.0.0.0` sous le dossier plugins Jellyfin (habituellement `%ProgramData%\Jellyfin\Server\plugins`). Redémarrer puis actualiser le navigateur avec Ctrl+F5. Le chargeur est enregistré automatiquement auprès de JavaScript Injector.
+
+## Configuration
+
+Tableau de bord > Plugins > Studio Collections > Paramètres. Créer les groupes, sélectionner les studios associés, choisir les médias prédéfinis, locaux, HTTPS ou aucun, et les couleurs. Réordonner par glisser-déposer ou avec les flèches. Enregistrer. Les paramètres généraux contrôlent le titre, les vidéos, les compteurs, l'ordre aléatoire et le masquage des groupes vides. Les compteurs et le filtrage utilisent l'API native et un cache mémoire temporaire par utilisateur. Une erreur API ne masque pas un groupe.
+
+## Sauvegarde et restauration
+
+L'onglet Sauvegarde exporte un JSON ou un ZIP contenant la configuration enregistrée et les médias locaux. Les médias prédéfinis et caches sont exclus. Pour restaurer, sauvegarder les données actuelles, importer `configuration.json` et enregistrer, arrêter Jellyfin, puis copier le contenu de `media/` dans `StudioCollectionsMedia` sous le DataPath de Jellyfin. Redémarrer et vérifier. La restauration ZIP reste manuelle.
+
+## Métadonnées et distribution
+
+La miniature locale `thumb.png` (1280 × 720) est référencée par `imagePath` dans `meta.json`. Le développeur est floxiby. Une installation manuelle peut toujours afficher une description native vide ou un dépôt inconnu : Jellyfin récupère les informations du catalogue depuis un dépôt. Le dépôt GitHub est https://github.com/floxiby/Studio-Collections---Jellyfin. Le manifeste ne permet pas l’installation tant qu’une archive DLL compilée correspondant à son URL et à son checksum MD5 n’est pas publiée. Le script `Publish-Repository.ps1` prépare ces fichiers. Voir `RELEASING.md`.
+
+## Sécurité et crédits
+
+Voir SECURITY-REVIEW.md pour la revue statique précédente et ses limites. Les URL des médias locaux sont publiques en lecture : ne pas importer de fichiers confidentiels. Code GPL-3.0-only (LICENSE), inspiré de ParticularFlix-JMSFusion (https://github.com/hebolysouza/ParticularFlix-JMSFusion), notamment pour la navigation multi-studios. Les droits de redistribution des médias prédéfinis téléchargés séparément restent à vérifier avant toute publication d'un binaire les intégrant. La compilation et le fonctionnement de la 1.0.0 restent à valider sur le serveur cible. Les médias prédéfinis ne sont pas inclus dans le code source public ni dans les compilations CI propres.
+
+## Code source et médias
+
+Le code est publié sous licence GPL-3.0-only. Les logos et vidéos des studios tiers ne sont pas redistribués par défaut. Pour une compilation personnelle, copier dans `presets/` uniquement les fichiers dont vous avez les droits d’utilisation. Sans ce dossier, le plugin fonctionne avec des logos personnalisés, des médias locaux ou des URL, mais les médias prédéfinis intégrés seront indisponibles.

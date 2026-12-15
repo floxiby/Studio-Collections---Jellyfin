@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0.0</Version>
+    <Authors>floxiby</Authors>
+    <Description>Grouped studio cards for Jellyfin</Description>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <AssemblyName>Jellyfin.Plugin.StudioCollections</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Jellyfin.Controller" Version="12.4.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Jellyfin.Model" Version="12.4.0" ExcludeAssets="runtime" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="studio.js" LogicalName="StudioCollections.studio.js" />
+    <EmbeddedResource Include="config.html" LogicalName="StudioCollections.config.html" />
+    <EmbeddedResource Include="injector.js" LogicalName="StudioCollections.injector.js" />
+    <EmbeddedResource Include="presets/columbia-pictures.webp" LogicalName="StudioCollections.presets.columbia-pictures.webp" Condition="Exists('presets/columbia-pictures.webp')" />
+    <EmbeddedResource Include="presets/columbia-pictures.mp4" LogicalName="StudioCollections.presets.columbia-pictures.mp4" Condition="Exists('presets/columbia-pictures.mp4')" />
+    <EmbeddedResource Include="presets/dc.webp" LogicalName="StudioCollections.presets.dc.webp" Condition="Exists('presets/dc.webp')" />
+    <EmbeddedResource Include="presets/dc.mp4" LogicalName="StudioCollections.presets.dc.mp4" Condition="Exists('presets/dc.mp4')" />
+    <EmbeddedResource Include="presets/disney.webp" LogicalName="StudioCollections.presets.disney.webp" Condition="Exists('presets/disney.webp')" />
+    <EmbeddedResource Include="presets/disney.mp4" LogicalName="StudioCollections.presets.disney.mp4" Condition="Exists('presets/disney.mp4')" />
+    <EmbeddedResource Include="presets/dreamworks-animation.webp" LogicalName="StudioCollections.presets.dreamworks-animation.webp" Condition="Exists('presets/dreamworks-animation.webp')" />
+    <EmbeddedResource Include="presets/dreamworks-animation.mp4" LogicalName="StudioCollections.presets.dreamworks-animation.mp4" Condition="Exists('presets/dreamworks-animation.mp4')" />
+    <EmbeddedResource Include="presets/lucasfilm-ltd.webp" LogicalName="StudioCollections.presets.lucasfilm-ltd.webp" Condition="Exists('presets/lucasfilm-ltd.webp')" />
+    <EmbeddedResource Include="presets/lucasfilm-ltd.mp4" LogicalName="StudioCollections.presets.lucasfilm-ltd.mp4" Condition="Exists('presets/lucasfilm-ltd.mp4')" />
+    <EmbeddedResource Include="presets/marvel-studios.webp" LogicalName="StudioCollections.presets.marvel-studios.webp" Condition="Exists('presets/marvel-studios.webp')" />
+    <EmbeddedResource Include="presets/marvel-studios.mp4" LogicalName="StudioCollections.presets.marvel-studios.mp4" Condition="Exists('presets/marvel-studios.mp4')" />
+    <EmbeddedResource Include="presets/netflix.webp" LogicalName="StudioCollections.presets.netflix.webp" Condition="Exists('presets/netflix.webp')" />
+    <EmbeddedResource Include="presets/netflix.mp4" LogicalName="StudioCollections.presets.netflix.mp4" Condition="Exists('presets/netflix.mp4')" />
+    <EmbeddedResource Include="presets/paramount-pictures.webp" LogicalName="StudioCollections.presets.paramount-pictures.webp" Condition="Exists('presets/paramount-pictures.webp')" />
+    <EmbeddedResource Include="presets/paramount-pictures.mp4" LogicalName="StudioCollections.presets.paramount-pictures.mp4" Condition="Exists('presets/paramount-pictures.mp4')" />
+    <EmbeddedResource Include="presets/pixar.webp" LogicalName="StudioCollections.presets.pixar.webp" Condition="Exists('presets/pixar.webp')" />
+    <EmbeddedResource Include="presets/pixar.mp4" LogicalName="StudioCollections.presets.pixar.mp4" Condition="Exists('presets/pixar.mp4')" />
+    <EmbeddedResource Include="presets/universal.webp" LogicalName="StudioCollections.presets.universal.webp" Condition="Exists('presets/universal.webp')" />
+    <EmbeddedResource Include="presets/universal.mp4" LogicalName="StudioCollections.presets.universal.mp4" Condition="Exists('presets/universal.mp4')" />
+    <EmbeddedResource Include="presets/walt-disney-pictures.webp" LogicalName="StudioCollections.presets.walt-disney-pictures.webp" Condition="Exists('presets/walt-disney-pictures.webp')" />
+    <EmbeddedResource Include="presets/walt-disney-pictures.mp4" LogicalName="StudioCollections.presets.walt-disney-pictures.mp4" Condition="Exists('presets/walt-disney-pictures.mp4')" />
+    <EmbeddedResource Include="presets/warner-bros-pictures.webp" LogicalName="StudioCollections.presets.warner-bros-pictures.webp" Condition="Exists('presets/warner-bros-pictures.webp')" />
+    <EmbeddedResource Include="presets/warner-bros-pictures.mp4" LogicalName="StudioCollections.presets.warner-bros-pictures.mp4" Condition="Exists('presets/warner-bros-pictures.mp4')" />
+  </ItemGroup>
+  <Target Name="EnsurePresets" BeforeTargets="PrepareForBuild" Condition="'$(FetchPresets)' == 'true'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)/Get-Presets.ps1&quot;" />
+  </Target>
+</Project>
