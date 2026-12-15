@@ -6,7 +6,21 @@
 
 Studio Collections adds customizable production-studio groups to the top of the Jellyfin web home screen. Combine multiple studio IDs in one card, choose logos, colors and hover videos, and open the native movie/series list. Optional counts and empty-group filtering use the signed-in user's accessible library. Random ordering never changes the saved group order.
 
-## Installation and upgrade (Windows)
+## Easy installation (recommended)
+
+**No compilation is needed.** Install and enable [JavaScript Injector](https://github.com/n00bcodr/Jellyfin-Enhanced) separately (use the JavaScript Injector plugin compatible with your Jellyfin server).
+
+1. Open **Jellyfin Dashboard > Plugins > Repositories > Add**.
+2. Enter name `Studio Collections` and repository URL:
+
+   `https://raw.githubusercontent.com/floxiby/Studio-Collections---Jellyfin/main/manifest.json`
+
+3. Save, open the **Catalog**, select **Studio Collections** and click **Install**.
+4. Restart Jellyfin, then open the Studio Collections plugin settings to configure your groups.
+
+[Download the public release](https://github.com/floxiby/Studio-Collections---Jellyfin/releases/tag/v1.0.0). The binary is compiled in GitHub Actions without any third-party studio logos/videos.
+
+## Manual installation / source build (Windows)
 
 Install and enable JavaScript Injector. Install the .NET 10 SDK for building. Extract the source archive, optionally copy your own licensed `presets` directory, then run in PowerShell:
 
@@ -27,7 +41,7 @@ The Backup tab exports JSON or a ZIP containing saved configuration and local me
 
 ## Metadata and distribution
 
-The local thumbnail is `thumb.png` (1280 × 720); `meta.json` references it via `imagePath`. The developer is floxiby. A manually installed plugin can still show an empty native catalog description or unknown repository because Jellyfin fetches catalog details from a repository. The source repository is https://github.com/floxiby/Studio-Collections---Jellyfin. The generated manifest is not installable until a matching compiled release ZIP is publicly available and its MD5 checksum is recorded. Use `Publish-Repository.ps1` to produce the distributable ZIP and manifest after a clean build. See `RELEASING.md`.
+The local thumbnail is `thumb.png` (1280 × 720); `meta.json` references it via `imagePath`. The developer is floxiby. A manually installed plugin can still show an empty native catalog description or unknown repository because Jellyfin fetches catalog details from a repository. The source repository is https://github.com/floxiby/Studio-Collections---Jellyfin. The [public Jellyfin catalog manifest](manifest.json) now references a compiled GitHub Release and its exact MD5 checksum. The release is built automatically with GitHub Actions. See `RELEASING.md` for release maintenance. See `RELEASING.md`.
 
 ## Security and credits
 
