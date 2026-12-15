@@ -5,10 +5,10 @@
   "description": "Studio Collections brings custom studio groups to your Jellyfin home screen. Combine multiple production studios into a single card, customize logos, colors and hover videos, and browse movies and series using native Jellyfin navigation. Optional per-user counts, random ordering and hiding empty groups respect accessible library content. Administrators can reorder groups, import and export settings, and download a ZIP backup of saved configuration and local media. Developed by floxiby. Requires JavaScript Injector and Jellyfin 12.4.",
   "owner": "floxiby",
   "category": "General",
-  "version": "1.0.1.0",
+  "version": "1.0.2.0",
   "targetAbi": "12.4.0.0",
   "status": "Active",
   "autoUpdate": true,
-  "changelog": "1.0.1: Load optional preset logos and videos from a presets folder beside the plugin DLL or in persistent Jellyfin DataPath, without rebuilding.",
+  "changelog": "1.0.2: Fix preset lookup for Jellyfin Server root versus DataPath/data, and add an administrator-only preset diagnostics API.",
   "imagePath": "thumb.png"
 }

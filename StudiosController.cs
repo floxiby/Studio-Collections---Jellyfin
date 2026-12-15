@@ -26,7 +26,13 @@ public sealed partial class StudiosController : ControllerBase {
      var filename=name+"."+ext;
      var mime=kind=="logo"?"image/webp":"video/mp4";
      var pluginFolder=Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
-     var folders=new[]{pluginFolder==null?null:Path.Combine(pluginFolder,"presets"),Path.Combine(Plugin.MediaRoot,"presets")};
+     var dataPath=Path.GetDirectoryName(Plugin.MediaRoot);
+     var parentDataPath=dataPath==null?null:Directory.GetParent(dataPath)?.FullName;
+     var folders=new[]{
+         pluginFolder==null?null:Path.Combine(pluginFolder,"presets"),
+         Path.Combine(Plugin.MediaRoot,"presets"),
+         parentDataPath==null?null:Path.Combine(parentDataPath,"StudioCollectionsMedia","presets")
+     };
      foreach(var folder in folders)
      {
          if(string.IsNullOrEmpty(folder))continue;
@@ -41,6 +47,28 @@ public sealed partial class StudiosController : ControllerBase {
      if(stream==null)return NotFound();
      Response.Headers["X-Content-Type-Options"]="nosniff";
      return File(stream,mime,enableRangeProcessing:true);
+ }
+ // Administrative diagnostic: show actual directories and which expected files are present.
+ [HttpGet("admin/preset-diagnostics"),Authorize(Policy="RequiresElevation")]
+ public IActionResult PresetDiagnostics()
+ {
+     var dllFolder=Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
+     var dataPath=Path.GetDirectoryName(Plugin.MediaRoot);
+     var parentDataPath=dataPath==null?null:Directory.GetParent(dataPath)?.FullName;
+     var folders=new[]{
+         dllFolder==null?null:Path.Combine(dllFolder,"presets"),
+         Path.Combine(Plugin.MediaRoot,"presets"),
+         parentDataPath==null?null:Path.Combine(parentDataPath,"StudioCollectionsMedia","presets")
+     }.Where(f=>!string.IsNullOrEmpty(f)).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+     return Ok(new {
+         paths=folders.Select(f=>new {
+             directory=f,
+             exists=Directory.Exists(f),
+             files=Presets.OrderBy(n=>n).SelectMany(n=>new[]{n+".webp",n+".mp4"})
+                 .Where(n=>System.IO.File.Exists(Path.Combine(f!,n))).ToArray()
+         }).ToArray(),
+         expectedNames=Presets.OrderBy(n=>n).ToArray()
+     });
  }
  [HttpGet("media/{id:guid}/{kind}"),AllowAnonymous] public IActionResult Media(Guid id,string kind){if(kind is not ("logo" or "video"))return NotFound();var dir=Path.Combine(Plugin.MediaRoot,id.ToString("N"));if(!Directory.Exists(dir))return NotFound();var file=Directory.GetFiles(dir,kind+".*").FirstOrDefault(f=> (kind=="logo"?new[]{".png",".jpg",".webp"}:new[]{".mp4",".webm"}).Contains(Path.GetExtension(f)));if(file==null)return NotFound();var mime=Path.GetExtension(file) switch {".png"=>"image/png",".jpg"=>"image/jpeg",".webp"=>"image/webp",".mp4"=>"video/mp4",".webm"=>"video/webm",_=>"application/octet-stream"};Response.Headers["X-Content-Type-Options"]="nosniff";return PhysicalFile(file,mime,enableRangeProcessing:true);}
  [HttpPost("admin/media/{id:guid}/{kind}"),Authorize(Policy="RequiresElevation"),RequestSizeLimit(105000000),RequestFormLimits(MultipartBodyLengthLimit=105000000)] public async Task<IActionResult> Upload(Guid id,string kind,[FromForm] Microsoft.AspNetCore.Http.IFormFile file){if(id==Guid.Empty||file==null||kind is not ("logo" or "video"))return BadRequest();var ext=Path.GetExtension(file.FileName).ToLowerInvariant();if(ext==".jpeg")ext=".jpg";if(file.Length==0||file.Length>(kind=="logo"?10000000:100000000)||!(kind=="logo"?new[]{".png",".jpg",".webp"}:new[]{".mp4",".webm"}).Contains(ext))return BadRequest("Format ou taille invalide");var dir=Path.Combine(Plugin.MediaRoot,id.ToString("N"));var temp=Path.Combine(dir,Guid.NewGuid().ToString("N")+".tmp");try{Directory.CreateDirectory(dir);await using(var output=System.IO.File.Create(temp))await file.CopyToAsync(output);lock(Gate){var target=Path.Combine(dir,kind+ext);System.IO.File.Move(temp,target,true);foreach(var old in Directory.GetFiles(dir,kind+".*"))if(old!=target)System.IO.File.Delete(old);}if(!System.IO.File.Exists(Path.Combine(dir,kind+ext)))return StatusCode(500,"Fichier non enregistré");return Ok(new { id, kind, size=file.Length });}catch(IOException){return StatusCode(500,"Erreur de stockage du média");}catch(UnauthorizedAccessException){return StatusCode(500,"Accès au stockage refusé");}finally{if(System.IO.File.Exists(temp))System.IO.File.Delete(temp);}}

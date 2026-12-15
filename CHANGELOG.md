@@ -1,5 +1,10 @@
 # Changelog / Historique des versions
 
+## 1.0.2 (2026-12-15)
+
+- FR : Corrige la recherche des presets dans le dossier Server même si le DataPath de Jellyfin est dans `data`. Ajoute un endpoint de diagnostic réservé aux administrateurs.
+- EN: Support preset lookup in the Jellyfin Server root when DataPath is a nested `data` directory. Add admin-only preset diagnostics.
+
 ## 1.0.1 (2026-12-15)
 
 - FR : Prise en charge des logos/vidéos prédéfinis externes via presets à côté de la DLL ou dans le DataPath persistant, sans recompilation. Anciens presets embarqués conservés en secours.
