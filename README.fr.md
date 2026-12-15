@@ -6,7 +6,21 @@
 
 Studio Collections ajoute des groupes de studios personnalisés en première position sur l'accueil web Jellyfin. Regroupez plusieurs StudioIds dans une carte, personnalisez logos, couleurs et vidéos au survol, puis accédez à la liste native des films et séries. Les compteurs et le masquage des groupes vides tiennent compte des contenus accessibles à l'utilisateur connecté. L'ordre aléatoire ne modifie pas l'ordre enregistré.
 
-## Installation et mise à jour (Windows)
+## Installation simplifiée (recommandée)
+
+**Aucune compilation nécessaire.** Installer et activer d'abord le plugin **JavaScript Injector** compatible avec votre version de Jellyfin.
+
+1. Aller dans **Tableau de bord > Extensions > Dépôts > Ajouter**.
+2. Ajouter un dépôt nommé `Studio Collections` avec cette URL :
+
+   `https://raw.githubusercontent.com/floxiby/Studio-Collections---Jellyfin/main/manifest.json`
+
+3. Enregistrer, ouvrir le **Catalogue**, sélectionner **Studio Collections**, puis **Installer**.
+4. Redémarrer Jellyfin et configurer les groupes dans les paramètres du plugin.
+
+[Version publique à télécharger](https://github.com/floxiby/Studio-Collections---Jellyfin/releases/tag/v1.0.0). Le binaire est compilé automatiquement sans médias de studios tiers.
+
+## Installation manuelle / compilation (Windows)
 
 Installer et activer JavaScript Injector, ainsi que le SDK .NET 10 pour compiler. Décompresser les sources, copier éventuellement un dossier `presets` contenant uniquement des médias que vous avez le droit d’utiliser, puis lancer dans PowerShell :
 
@@ -27,7 +41,7 @@ L'onglet Sauvegarde exporte un JSON ou un ZIP contenant la configuration enregis
 
 ## Métadonnées et distribution
 
-La miniature locale `thumb.png` (1280 × 720) est référencée par `imagePath` dans `meta.json`. Le développeur est floxiby. Une installation manuelle peut toujours afficher une description native vide ou un dépôt inconnu : Jellyfin récupère les informations du catalogue depuis un dépôt. Le dépôt GitHub est https://github.com/floxiby/Studio-Collections---Jellyfin. Le manifeste ne permet pas l’installation tant qu’une archive DLL compilée correspondant à son URL et à son checksum MD5 n’est pas publiée. Le script `Publish-Repository.ps1` prépare ces fichiers. Voir `RELEASING.md`.
+La miniature locale `thumb.png` (1280 × 720) est référencée par `imagePath` dans `meta.json`. Le développeur est floxiby. Une installation manuelle peut toujours afficher une description native vide ou un dépôt inconnu : Jellyfin récupère les informations du catalogue depuis un dépôt. Le dépôt GitHub est https://github.com/floxiby/Studio-Collections---Jellyfin. Le [manifeste public Jellyfin](manifest.json) pointe maintenant vers la Release compilée et son checksum MD5 exact. La compilation et la publication sont automatisées avec GitHub Actions. Voir `RELEASING.md`.
 
 ## Sécurité et crédits
 
