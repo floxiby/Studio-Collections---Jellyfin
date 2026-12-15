@@ -1,5 +1,11 @@
 # Changelog / Historique des versions
 
+## 1.0.4 (2026-12-16)
+
+- FR : Carrousel des studios avec flèches de navigation alignées à droite du titre, à la manière de Jellyfin. Barre horizontale masquée, défilement tactile conservé.
+- EN: Studio carousel with Jellyfin-style arrows aligned to the section heading, hidden scrollbar and retained touch scrolling.
+
+
 ## 1.0.3 (2026-12-15)
 
 - FR : Corrige l'affichage intempestif sur les onglets Jellyfin Enhanced (jeTab). Supprime la section sur les autres pages et la restaure une seule fois au retour à l'accueil. Sept tests fonctionnels validés sur le serveur.

@@ -1,4 +1,4 @@
-# Studio Collections 1.0.3
+# Studio Collections 1.0.4
 
 **Développeur / mainteneur : [floxiby](https://github.com/floxiby)** · GPL-3.0-only · Jellyfin 12.4 / .NET 10
 
@@ -18,7 +18,7 @@ Studio Collections ajoute des groupes de studios personnalisés en première pos
 3. Enregistrer, ouvrir le **Catalogue**, sélectionner **Studio Collections**, puis **Installer**.
 4. Redémarrer Jellyfin et configurer les groupes dans les paramètres du plugin.
 
-[Version publique à télécharger](https://github.com/floxiby/Studio-Collections---Jellyfin/releases/tag/v1.0.3). Le binaire est compilé automatiquement sans médias de studios tiers.
+[Version publique à télécharger](https://github.com/floxiby/Studio-Collections---Jellyfin/releases/tag/v1.0.4). Le binaire est compilé automatiquement sans médias de studios tiers.
 
 ## Installation manuelle / compilation (Windows)
 
@@ -29,14 +29,14 @@ dotnet restore
 dotnet build -c Release
 ```
 
-Arrêter Jellyfin. Sauvegarder l'ancien dossier du plugin **hors** du dossier plugins. Conserver le XML de configuration et le dossier de données `StudioCollectionsMedia`. Copier uniquement `bin/Release/net10.0/Jellyfin.Plugin.StudioCollections.dll`, `meta.json`, `thumb.png` et `icon.png` dans un nouveau dossier `StudioCollections_1.0.3.0` sous le dossier plugins Jellyfin (habituellement `%ProgramData%\Jellyfin\Server\plugins`). Redémarrer puis actualiser le navigateur avec Ctrl+F5. Le chargeur est enregistré automatiquement auprès de JavaScript Injector.
+Arrêter Jellyfin. Sauvegarder l'ancien dossier du plugin **hors** du dossier plugins. Conserver le XML de configuration et le dossier de données `StudioCollectionsMedia`. Copier uniquement `bin/Release/net10.0/Jellyfin.Plugin.StudioCollections.dll`, `meta.json`, `thumb.png` et `icon.png` dans un nouveau dossier `StudioCollections_1.0.4.0` sous le dossier plugins Jellyfin (habituellement `%ProgramData%\Jellyfin\Server\plugins`). Redémarrer puis actualiser le navigateur avec Ctrl+F5. Le chargeur est enregistré automatiquement auprès de JavaScript Injector.
 
 
 ## Presets externes sans compilation (1.0.1)
 
 Après installation via le catalogue, créer un dossier **presets** à côté de la DLL installée, par exemple :
 
-    C:\ProgramData\Jellyfin\Server\plugins\Studio Collections_1.0.3.0\presets\
+    C:\ProgramData\Jellyfin\Server\plugins\Studio Collections_1.0.4.0\presets\
 
 Placer directement les fichiers de presets dans ce dossier, avec les noms reconnus dans l'administration : par exemple disney.webp, disney.mp4, marvel-studios.webp et marvel-studios.mp4. Logos : WEBP ; vidéos : MP4. Aucun redémarrage ni recompilation nécessaire après copie, mais rafraîchir le navigateur (Ctrl+F5). Le nom réel du dossier de plugin dépend de Jellyfin.
 

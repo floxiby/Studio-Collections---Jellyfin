@@ -5,10 +5,10 @@
   "description": "Studio Collections brings custom studio groups to your Jellyfin home screen. Combine multiple production studios into a single card, customize logos, colors and hover videos, and browse movies and series using native Jellyfin navigation. Optional per-user counts, random ordering and hiding empty groups respect accessible library content. Administrators can reorder groups, import and export settings, and download a ZIP backup of saved configuration and local media. Developed by floxiby. Requires JavaScript Injector and Jellyfin 12.4.",
   "owner": "floxiby",
   "category": "General",
-  "version": "1.0.3.0",
+  "version": "1.0.4.0",
   "targetAbi": "12.4.0.0",
   "status": "Active",
   "autoUpdate": true,
-  "changelog": "1.0.3: Fix Studio Collections appearing in Jellyfin Enhanced non-home tabs (jeTab), remove stale home rows when navigating away, and restore one row on return to the main home page.",
+  "changelog": "1.0.4: Replace the visible horizontal studio scrollbar with Jellyfin-style previous/next arrows aligned to the section heading. Preserve touch scrolling and responsive layouts.",
   "imagePath": "thumb.png"
 }
