@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "73e497d0-5362-4c43-9505-c63f1c1eaa02",
+    "name": "Studio Collections",
+    "overview": "Custom studio groups on your Jellyfin home screen",
+    "description": "Studio Collections brings custom studio groups to your Jellyfin home screen. Combine multiple production studios into a single card, customize logos, colors and hover videos, and browse movies and series using native Jellyfin navigation. Optional per-user counts, random ordering and hiding empty groups respect accessible library content. Administrators can reorder groups, import and export settings, and download a ZIP backup of saved configuration and local media. Developed by floxiby. Requires JavaScript Injector and Jellyfin 12.4.",
+    "owner": "floxiby",
+    "category": "General",
+    "imageUrl": "https://raw.githubusercontent.com/floxiby/Studio-Collections---Jellyfin/main/thumb.png",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "1.0.0: Initial public source release, GitHub documentation, maintainer metadata, catalog manifest preparation, and clean build without bundled third-party preset media.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/floxiby/Studio-Collections---Jellyfin/releases/download/v1.0.0/StudioCollections-1.0.0.0.zip",
+        "checksum": "c03d5c2cb77ca96cad2b40e4611cf85c",
+        "timestamp": "2026-12-15T14:42:24Z"
+      }
+    ]
+  }
+]
