@@ -8,7 +8,7 @@ Studio Collections adds customizable production-studio groups to the top of the 
 
 ## Easy installation (recommended)
 
-**No compilation is needed.** Install and enable [JavaScript Injector](https://github.com/n00bcodr/Jellyfin-Enhanced) separately (use the JavaScript Injector plugin compatible with your Jellyfin server).
+**No compilation is needed.** Install and enable JavaScript Injector separately (use the JavaScript Injector plugin compatible with your Jellyfin server).
 
 1. Open **Jellyfin Dashboard > Plugins > Repositories > Add**.
 2. Enter name `Studio Collections` and repository URL:
