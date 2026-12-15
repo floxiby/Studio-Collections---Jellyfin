@@ -1,0 +1,114 @@
+name: Publish Jellyfin catalog release
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - manifest.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-studio-collections
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Reject third-party preset media
+        run: |
+          if [ -d presets ]; then
+            echo 'Refusing public release: presets/ must not be distributed.' >&2
+            exit 1
+          fi
+      - name: Restore and compile
+        run: |
+          dotnet restore
+          dotnet build -c Release --no-restore
+          node --check studio.js
+          node --check injector.js
+      - name: Prepare release archive and Jellyfin catalog
+        id: package
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          from datetime import datetime, timezone
+
+          base = pathlib.Path('.')
+          meta = json.loads((base / 'meta.json').read_text(encoding='utf-8-sig'))
+          version = meta['version']
+          tag = 'v' + '.'.join(version.split('.')[:3])
+          name = f'StudioCollections-{version}.zip'
+          package = base / name
+          dll = base / 'bin/Release/net10.0/Jellyfin.Plugin.StudioCollections.dll'
+          required = [dll, base / 'meta.json', base / 'thumb.png', base / 'icon.png']
+          for path in required:
+              if not path.is_file():
+                  raise SystemExit(f'Missing release file: {path}')
+          with zipfile.ZipFile(package, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+              for f in required:
+                  z.write(f, f.name)
+          md5 = hashlib.md5(package.read_bytes()).hexdigest()
+          sha256 = hashlib.sha256(package.read_bytes()).hexdigest()
+          repo = os.environ['GITHUB_REPOSITORY']
+          release = dict(
+              version=version,
+              changelog=meta['changelog'],
+              targetAbi=meta['targetAbi'],
+              sourceUrl=f'https://github.com/{repo}/releases/download/{tag}/{name}',
+              checksum=md5,
+              timestamp=datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
+          )
+          existing = json.loads((base / 'manifest.json').read_text(encoding='utf-8-sig')) if (base / 'manifest.json').exists() else []
+          if not isinstance(existing, list):
+              raise SystemExit('Existing Jellyfin manifest must be an array')
+          existing = [p for p in existing if p.get('guid') != meta['guid']]
+          plugin = dict(
+              guid=meta['guid'], name=meta['name'], overview=meta['overview'],
+              description=meta['description'], owner=meta['owner'],
+              category=meta['category'],
+              imageUrl=f'https://raw.githubusercontent.com/{repo}/main/thumb.png',
+              versions=[release]
+          )
+          existing.insert(0, plugin)
+          (base / 'manifest.json').write_text(json.dumps(existing, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
+          (base / 'SHA256SUMS.txt').write_text(f'{sha256}  {name}\n', encoding='utf-8')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              out.write(f'tag={tag}\nzip={name}\n')
+          print(f'Package {name}: md5={md5} sha256={sha256}')
+          PY
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.package.outputs.tag }}
+          ZIP: ${{ steps.package.outputs.zip }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists. Not overwriting published binaries."
+            # Keep the existing manifest untouched when the release is already published.
+            echo 'EXISTING_RELEASE=1' >> "$GITHUB_ENV"
+          else
+            gh release create "$TAG" "$ZIP" SHA256SUMS.txt \
+              --title "Studio Collections $TAG" \
+              --notes 'First public build of Studio Collections for Jellyfin 12.4. Requires JavaScript Injector. No third-party preset media are included.' \
+              --target "$GITHUB_SHA"
+          fi
+      - name: Publish catalog manifest after release
+        if: env.EXISTING_RELEASE != '1'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: publish Jellyfin catalog manifest [skip ci]'
+            git push origin HEAD:main
+          fi
