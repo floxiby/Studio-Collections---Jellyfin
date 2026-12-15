@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/floxiby/Studio-Collections---Jellyfin/main/thumb.png",
     "versions": [
       {
+        "version": "1.0.1.0",
+        "changelog": "1.0.1: Load optional preset logos and videos from a presets folder beside the plugin DLL or in persistent Jellyfin DataPath, without rebuilding.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/floxiby/Studio-Collections---Jellyfin/releases/download/v1.0.1/StudioCollections-1.0.1.0.zip",
+        "checksum": "fe3b0477948a9ab9be50077c7c096f2f",
+        "timestamp": "2026-12-15T15:09:47Z"
+      },
+      {
         "version": "1.0.0.0",
         "changelog": "1.0.0: Initial public source release, GitHub documentation, maintainer metadata, catalog manifest preparation, and clean build without bundled third-party preset media.",
         "targetAbi": "12.4.0.0",
