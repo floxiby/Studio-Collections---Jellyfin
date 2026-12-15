@@ -1,5 +1,11 @@
 # Changelog / Historique des versions
 
+## 1.0.3 (2026-12-15)
+
+- FR : Corrige l'affichage intempestif sur les onglets Jellyfin Enhanced (jeTab). Supprime la section sur les autres pages et la restaure une seule fois au retour à l'accueil. Sept tests fonctionnels validés sur le serveur.
+- EN: Prevent cards on Jellyfin Enhanced tabs (jeTab), remove stale home sections on navigation and restore a single row on return. Seven functional checks passed on the target server.
+
+
 ## 1.0.2 (2026-12-15)
 
 - FR : Corrige la recherche des presets dans le dossier Server même si le DataPath de Jellyfin est dans `data`. Ajoute un endpoint de diagnostic réservé aux administrateurs.

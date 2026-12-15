@@ -1,4 +1,4 @@
-# Studio Collections 1.0.2
+# Studio Collections 1.0.3
 
 **Maintainer: [floxiby](https://github.com/floxiby)** · GPL-3.0-only · Jellyfin 12.4 / .NET 10
 
@@ -18,7 +18,7 @@ Studio Collections adds customizable production-studio groups to the top of the 
 3. Save, open the **Catalog**, select **Studio Collections** and click **Install**.
 4. Restart Jellyfin, then open the Studio Collections plugin settings to configure your groups.
 
-[Download the public release](https://github.com/floxiby/Studio-Collections---Jellyfin/releases/tag/v1.0.2). The binary is compiled in GitHub Actions without any third-party studio logos/videos.
+[Download the public release](https://github.com/floxiby/Studio-Collections---Jellyfin/releases/tag/v1.0.3). The binary is compiled in GitHub Actions without any third-party studio logos/videos.
 
 ## Manual installation / source build (Windows)
 
@@ -29,14 +29,14 @@ dotnet restore
 dotnet build -c Release
 ```
 
-Stop Jellyfin. Back up the previous plugin directory **outside** the plugins directory. Keep the existing XML configuration and `StudioCollectionsMedia` data directory. Copy only `bin/Release/net10.0/Jellyfin.Plugin.StudioCollections.dll`, `meta.json`, `thumb.png` and `icon.png` into a new `StudioCollections_1.0.2.0` directory under the Jellyfin plugins directory (typically `%ProgramData%\Jellyfin\Server\plugins`). Restart Jellyfin and refresh the browser with Ctrl+F5. The plugin registers its loader with JavaScript Injector automatically.
+Stop Jellyfin. Back up the previous plugin directory **outside** the plugins directory. Keep the existing XML configuration and `StudioCollectionsMedia` data directory. Copy only `bin/Release/net10.0/Jellyfin.Plugin.StudioCollections.dll`, `meta.json`, `thumb.png` and `icon.png` into a new `StudioCollections_1.0.3.0` directory under the Jellyfin plugins directory (typically `%ProgramData%\Jellyfin\Server\plugins`). Restart Jellyfin and refresh the browser with Ctrl+F5. The plugin registers its loader with JavaScript Injector automatically.
 
 
 ## External presets without recompiling (1.0.1)
 
 After catalog installation, create a **presets** folder beside the installed DLL, e.g.:
 
-    C:\ProgramData\Jellyfin\Server\plugins\Studio Collections_1.0.2.0\presets\
+    C:\ProgramData\Jellyfin\Server\plugins\Studio Collections_1.0.3.0\presets\
 
 Copy supported preset filenames directly into that folder: for example disney.webp, disney.mp4, marvel-studios.webp and marvel-studios.mp4. Logos must be WEBP; videos MP4. No rebuild or server restart is needed after copying; refresh the browser (Ctrl+F5). The actual plugin version directory may differ.
 
